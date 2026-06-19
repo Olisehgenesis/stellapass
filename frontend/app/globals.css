@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:          #FDFCF9;
+  --surface:     #FFFFFF;
+  --surface-2:   #F9F8F5;
+  --border:      #E8E5DF;
+  --border-strong: #D4CFC7;
+  --text-primary:  #111827;
+  --text-secondary: #6B7280;
+  --text-muted:    #9CA3AF;
+  --accent:  #FF8C42;
+  --success: #22C55E;
+  --error:   #EF4444;
+  --warning: #F59E0B;
+}
+
+body {
+  color: var(--text-primary);
+  background: var(--bg);
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Mirror effect for selfie camera */
+.video-feed {
+  transform: scaleX(-1);
+}
+
+@layer utilities {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+}

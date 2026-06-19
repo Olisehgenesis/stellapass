@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+target/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# ZK circuit build artefacts (large files — don't commit)
+circuits/build/
+frontend/public/circuits/*.zkey
+frontend/public/circuits/*.wasm
+
+# face-api.js model weights (downloaded via setup:models)
+frontend/public/models/
+
+# Rust / Cargo
+contracts/**/*.lock
+contracts/**/target/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

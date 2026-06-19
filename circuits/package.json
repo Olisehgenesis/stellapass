@@ -1,0 +1,8 @@
+{
+  "name": "stella-pass-circuits",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "circomlib": "^0.1.7"
+  }
+}

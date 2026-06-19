@@ -1,0 +1,30 @@
+[package]
+name = "stellar-pass"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+bn254 = []
+
+[dependencies]
+# The contract is intentionally feature-gated so it stays compatible with
+# the current Soroban toolchain while remaining ready for BN254/Poseidon
+# verification when the target network and SDK support it.
+soroban-sdk = { version = "26.0.1", features = ["alloc"] }
+
+[dev-dependencies]
+soroban-sdk = { version = "26.0.1", features = ["testutils", "alloc"] }
+
+[profile.release]
+opt-level     = "z"
+overflow-checks = true
+debug         = false
+strip         = "symbols"
+debug-assertions = false
+panic         = "abort"
+codegen-units = 1
+lto           = true

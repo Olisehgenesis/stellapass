@@ -40,6 +40,9 @@ export function SiteNav() {
           <Link href="/apps" className="hover:text-[#111827] transition-colors">
             Apps
           </Link>
+          <Link href="/docs" className="hover:text-[#111827] transition-colors">
+            Docs
+          </Link>
         </div>
 
         {/* Wallet button */}

@@ -23,6 +23,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useRouter } from 'next/navigation';
 import { StellarWalletsKit } from '@jsr/creit-tech__stellar-wallets-kit/sdk';
 import { getKit } from '@/lib/walletKit';
 
@@ -58,6 +59,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [connecting, setConnecting] = useState(false);
   const [error,      setError]      = useState<string | null>(null);
   const connectingRef = useRef(false);
+  const router = useRouter();
 
   // ── Hydrate from existing session cookie on load ───────────────────────────
   useEffect(() => {
@@ -143,6 +145,13 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       }
 
       setAddress(signingAddr);
+      const nextPath = typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('next')
+        : null;
+      if (nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//')) {
+        logWallet('connect:redirect', { next: nextPath });
+        router.replace(nextPath);
+      }
       logWallet('connect:success', { address: signingAddr });
     } catch (err) {
       logWalletError('connect:failed', err, { address });

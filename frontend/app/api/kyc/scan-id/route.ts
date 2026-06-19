@@ -12,6 +12,7 @@
 import path from 'path';
 import { NextRequest, NextResponse } from 'next/server';
 import { signAttestation } from '@/lib/serverAttestation';
+import { buildImageDataUrl } from '@/lib/imageUtils';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -40,9 +41,7 @@ export async function POST(req: NextRequest) {
       // ── OCR (server-side) ───────────────────────────────────────────────────
       // Prefer OCR.space for better ID text extraction, then fall back to Tesseract
       // if the external service is unavailable or rate-limited.
-      const sharp = (await import('sharp')).default;
-      const resized = await sharp(buffer).resize(1600).jpeg({ quality: 92 }).toBuffer();
-      const dataUrl = `data:image/jpeg;base64,${resized.toString('base64')}`;
+      const dataUrl = await buildImageDataUrl(buffer);
 
       let text = '';
       try {
@@ -76,10 +75,7 @@ export async function POST(req: NextRequest) {
     let barcodeText = '';
     try {
       const { BrowserMultiFormatReader } = await import('@zxing/library');
-      // ZXing needs an image element — use sharp to get a data URL
-      const sharp = (await import('sharp')).default;
-      const resized = await sharp(inputBuffer ?? Buffer.from([])).resize(1024).jpeg().toBuffer();
-      const dataUrl = `data:image/jpeg;base64,${resized.toString('base64')}`;
+      const dataUrl = await buildImageDataUrl(inputBuffer ?? Buffer.from([]));
 
       // Parse in a minimal DOM-like environment
       const { createCanvas, loadImage } = await import('canvas');

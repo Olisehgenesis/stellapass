@@ -6,16 +6,24 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useRef } from 'react';
-import { useSearchParams }   from 'next/navigation';
-import { useWallet }         from '@/components/WalletProvider';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useWallet } from '@/components/WalletProvider';
 
 export function AuthPrompt() {
-  const params  = useSearchParams();
+  const params = useSearchParams();
+  const router = useRouter();
   const { connect, address } = useWallet();
   const autoPromptedRef = useRef(false);
 
   useEffect(() => {
     const authRequired = params.get('auth') === 'required';
+    const nextPath = params.get('next');
+
+    if (address && authRequired && nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//')) {
+      router.replace(nextPath);
+      return;
+    }
+
     if (!authRequired || address || autoPromptedRef.current) {
       return;
     }
@@ -26,7 +34,7 @@ export function AuthPrompt() {
     }, 400);
 
     return () => window.clearTimeout(timer);
-  }, [params, address, connect]);
+  }, [params, address, connect, router]);
 
   return null;
 }

@@ -39,11 +39,30 @@ export const SOROBAN_RPC_URL    = typeof window !== 'undefined'
   : (STELLAR_NETWORK === 'mainnet'
       ? 'https://mainnet.stellar.validationcloud.io/v1/soroban/rpc'
       : 'https://soroban-testnet.stellar.org');
-export const CONTRACT_ID        = process.env.NEXT_PUBLIC_CONTRACT_ID
-  ?? 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+const PLACEHOLDER_CONTRACT_ID = 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+const DEFAULT_CONTRACT_ID = 'CD4V3GIYSJ3DELP2GDTRVT7DIHUGPSA5DFZETHYF3WDYD3TQGEXDKUCX';
+export const CONTRACT_ID = resolveContractId(process.env.NEXT_PUBLIC_CONTRACT_ID ?? DEFAULT_CONTRACT_ID);
 export const NETWORK_PASSPHRASE = STELLAR_NETWORK === 'mainnet'
   ? 'Public Global Stellar Network ; September 2015'
   : 'Test SDF Network ; September 2015';
+
+export function resolveContractId(contractId: string | undefined): string {
+  const value = (contractId ?? '').trim();
+
+  if (!value) {
+    throw new Error('Missing NEXT_PUBLIC_CONTRACT_ID. Set it to your deployed Soroban contract ID before minting.');
+  }
+
+  if (value === PLACEHOLDER_CONTRACT_ID) {
+    throw new Error('NEXT_PUBLIC_CONTRACT_ID is still using the placeholder contract ID. Set it to your deployed Soroban contract ID.');
+  }
+
+  if (!/^[A-Z2-7]{56}$/.test(value)) {
+    throw new Error(`NEXT_PUBLIC_CONTRACT_ID does not look like a valid Stellar contract ID: ${value}`);
+  }
+
+  return value;
+}
 
 // ─── Wallet connection ───────────────────────────────────────────────────────
 
